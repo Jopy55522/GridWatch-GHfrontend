@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | GridWatch GH</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="dashboard-header">
+
+        <a href="dashboard.html" class="dashboard-logo">
+            ⚡ GridWatch GH
+        </a>
+
+        <nav class="dashboard-nav">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="report.html">Report</a>
+            <a href="tips.html">Safety Tips</a>
+            <a href="profile.html">My Profile</a>
+
+            <a href="admin.html" id="adminLink" hidden>
+                Admin
+            </a>
+
+            <button onclick="logout()" class="logout-btn">
+                Logout
+            </button>
+        </nav>
+
+    </header>
+
+    <main class="dashboard-main">
+
+        <section class="dashboard-welcome">
+
+            <div>
+                <h1 id="welcomeMessage">Welcome!</h1>
+
+                <p>
+                    Stay informed about electricity supply
+                    in your community.
+                </p>
+
+                <p id="userLocation"></p>
+            </div>
+
+            <a href="report.html" class="primary-btn">
+                + Report Power Status
+            </a>
+
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card stat-green">
+                <span>⚡ Power On Reports</span>
+                <h2 id="powerOnCount">0</h2>
+                <p>Reported power availability</p>
+            </div>
+
+            <div class="stat-card stat-red">
+                <span>🔴 Outage Reports</span>
+                <h2 id="outageCount">0</h2>
+                <p>Reported power interruptions</p>
+            </div>
+
+            <div class="stat-card stat-yellow">
+                <span>⚠️ Low Voltage Reports</span>
+                <h2 id="lowVoltageCount">0</h2>
+                <p>Reported voltage issues</p>
+            </div>
+
+            <div class="stat-card stat-blue">
+                <span>✓ Verified Reports</span>
+                <h2 id="verifiedCount">0</h2>
+                <p>Community or admin verified</p>
+            </div>
+
+        </section>
+
+        <section class="community-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Community Power Reports</h2>
+                    <p>Latest updates from the community.</p>
+                </div>
+
+                <button id="refreshButton" class="secondary-btn">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div class="report-filters">
+
+                <input type="search" id="searchArea"
+                    placeholder="Search by area or neighbourhood">
+
+                <select id="statusFilter">
+                    <option value="All">All Power Statuses</option>
+                    <option value="Power On">Power On</option>
+                    <option value="Outage">Power Outage</option>
+                    <option value="Low Voltage">Low Voltage</option>
+                </select>
+
+                <select id="reportFilter">
+                    <option value="All">All Reports</option>
+                    <option value="Verified">Verified Reports</option>
+                    <option value="Mine">My Reports</option>
+                </select>
+
+            </div>
+
+            <p id="dashboardMessage" role="status"></p>
+
+            <div id="reportsContainer" class="reports-grid">
+                <p>Loading community reports...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="dashboard-footer">
+        <p>© 2026 GridWatch GH</p>
+        <p>Empowering communities through shared information.</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>

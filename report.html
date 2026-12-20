@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Report Power Status | GridWatch GH</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-container">
+
+        <a href="dashboard.html" class="auth-logo">
+            ⚡ GridWatch GH
+        </a>
+
+        <h1>Report Power Status</h1>
+
+        <p class="auth-subtitle">
+            Help your community stay informed about
+            electricity supply.
+        </p>
+
+        <form id="reportForm">
+
+            <div class="form-group">
+                <label for="area">Affected Area</label>
+                <input type="text" id="area"
+                    placeholder="e.g. East Legon, Accra"
+                    maxlength="150" required>
+            </div>
+
+            <div class="form-group">
+                <label for="status">Current Power Status</label>
+
+                <select id="status" required>
+                    <option value="">Select power status</option>
+                    <option value="Power On">🟢 Power On</option>
+                    <option value="Outage">🔴 Power Outage</option>
+                    <option value="Low Voltage">🟡 Low Voltage</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="duration">Duration</label>
+
+                <select id="duration" required>
+                    <option value="">Select duration</option>
+                    <option value="Just now">Just now</option>
+                    <option value="Less than 1 hour">
+                        Less than 1 hour
+                    </option>
+                    <option value="1-3 hours">1-3 hours</option>
+                    <option value="3-6 hours">3-6 hours</option>
+                    <option value="6-12 hours">6-12 hours</option>
+                    <option value="More than 12 hours">
+                        More than 12 hours
+                    </option>
+                    <option value="Unknown">Unknown</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">
+                    Additional Notes (Optional)
+                </label>
+
+                <textarea id="notes" rows="4"
+                    maxlength="2000"
+                    placeholder="Provide more information about the power situation..."></textarea>
+            </div>
+
+            <p id="message" class="form-message"
+                role="status"></p>
+
+            <button type="submit" class="auth-btn">
+                Submit Report
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            <a href="dashboard.html">
+                Back to Dashboard
+            </a>
+        </p>
+
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/report.js"></script>
+
+</body>
+</html>

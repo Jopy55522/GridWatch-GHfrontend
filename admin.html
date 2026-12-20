@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | GridWatch GH</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="dashboard-header">
+
+        <a href="admin.html" class="dashboard-logo">
+            ⚡ GridWatch GH | Admin
+        </a>
+
+        <nav class="dashboard-nav">
+            <a href="admin.html" class="active">Overview</a>
+            <a href="#usersSection">Users</a>
+            <a href="#reportsSection">Reports</a>
+            <a href="#tipsSection">Safety Tips</a>
+            <a href="dashboard.html">Community</a>
+
+            <button onclick="logout()" class="logout-btn">
+                Logout
+            </button>
+        </nav>
+
+    </header>
+
+    <main class="dashboard-main">
+
+        <section class="dashboard-welcome">
+            <div>
+                <h1>Administrator Dashboard</h1>
+                <p id="adminWelcome">Welcome, Administrator</p>
+                <p>Manage the GridWatch GH platform.</p>
+            </div>
+
+            <button id="refreshAdmin" class="secondary-btn">
+                ↻ Refresh Dashboard
+            </button>
+        </section>
+
+        <p id="adminMessage" role="status"></p>
+
+        <!-- Platform Statistics -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card stat-blue">
+                <span>Total Users</span>
+                <h2 id="totalUsers">0</h2>
+            </div>
+
+            <div class="stat-card stat-green">
+                <span>Total Reports</span>
+                <h2 id="totalReports">0</h2>
+            </div>
+
+            <div class="stat-card stat-green">
+                <span>Verified Reports</span>
+                <h2 id="verifiedReports">0</h2>
+            </div>
+
+            <div class="stat-card stat-yellow">
+                <span>Unverified Reports</span>
+                <h2 id="unverifiedReports">0</h2>
+            </div>
+
+            <div class="stat-card stat-blue">
+                <span>Safety Tips</span>
+                <h2 id="totalTips">0</h2>
+            </div>
+
+            <div class="stat-card stat-green">
+                <span>Total Confirmations</span>
+                <h2 id="totalConfirmations">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Registered Users -->
+
+        <section class="community-section admin-section"
+            id="usersSection">
+
+            <h2>Registered Users</h2>
+
+            <p>View users registered on the platform.</p>
+
+            <div class="table-wrapper">
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>City</th>
+                            <th>Role</th>
+                            <th>Date Joined</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usersTable"></tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Manage Reports -->
+
+        <section class="community-section admin-section"
+            id="reportsSection">
+
+            <h2>Manage Power Reports</h2>
+
+            <p>Review, verify or remove community reports.</p>
+
+            <div class="report-filters">
+
+                <input type="search" id="adminReportSearch"
+                    placeholder="Search reports by area...">
+
+                <select id="adminReportFilter">
+                    <option value="All">All Reports</option>
+                    <option value="Verified">Verified</option>
+                    <option value="Unverified">Unverified</option>
+                </select>
+
+            </div>
+
+            <div id="adminReportsContainer"
+                class="reports-grid"></div>
+
+        </section>
+
+        <!-- Publish Safety Tips -->
+
+        <section class="community-section admin-section"
+            id="tipsSection">
+
+            <h2>Publish Safety Tip</h2>
+
+            <form id="createTipForm">
+
+                <div class="form-group">
+                    <label for="tipTitle">Tip Title</label>
+
+                    <input type="text" id="tipTitle"
+                        maxlength="200" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipCategory">Category</label>
+
+                    <select id="tipCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Power Outages">
+                            Power Outages
+                        </option>
+                        <option value="Electrical Safety">
+                            Electrical Safety
+                        </option>
+                        <option value="Backup Power">
+                            Backup Power
+                        </option>
+                        <option value="Energy Saving">
+                            Energy Saving
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipContent">Safety Advice</label>
+
+                    <textarea id="tipContent" rows="5"
+                        maxlength="5000" required></textarea>
+                </div>
+
+                <label class="official-checkbox">
+                    <input type="checkbox" id="officialTip">
+                    Mark as official (verified authority only)
+                </label>
+
+                <button type="submit" class="auth-btn">
+                    Publish Safety Tip
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Existing Safety Tips -->
+
+        <section class="community-section admin-section">
+
+            <h2>Manage Existing Safety Tips</h2>
+
+            <div id="adminTipsContainer"
+                class="reports-grid"></div>
+
+        </section>
+
+    </main>
+
+    <footer class="dashboard-footer">
+        <p>© 2026 GridWatch GH | Administration</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

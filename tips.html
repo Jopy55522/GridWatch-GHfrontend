@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Safety Tips | GridWatch GH</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="dashboard-header">
+
+        <a href="dashboard.html" class="dashboard-logo">
+            ⚡ GridWatch GH
+        </a>
+
+        <nav class="dashboard-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="report.html">Report</a>
+            <a href="tips.html" class="active">Safety Tips</a>
+            <a href="profile.html">My Profile</a>
+
+            <button onclick="logout()" class="logout-btn">
+                Logout
+            </button>
+        </nav>
+
+    </header>
+
+    <main class="dashboard-main">
+
+        <section class="dashboard-welcome">
+
+            <div>
+                <h1>Electricity Safety Tips</h1>
+
+                <p>
+                    Stay safe, prepared and informed
+                    during power interruptions.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="community-section">
+
+            <div class="tips-tabs">
+
+                <button id="allTipsButton"
+                    class="tip-tab active">
+                    All Tips
+                </button>
+
+                <button id="bookmarksButton"
+                    class="tip-tab">
+                    🔖 My Bookmarks
+                </button>
+
+            </div>
+
+            <div class="report-filters">
+
+                <input type="search" id="searchTips"
+                    placeholder="Search safety tips...">
+
+                <select id="categoryFilter">
+                    <option value="All">All Categories</option>
+                    <option value="Power Outages">
+                        Power Outages
+                    </option>
+                    <option value="Electrical Safety">
+                        Electrical Safety
+                    </option>
+                    <option value="Backup Power">
+                        Backup Power
+                    </option>
+                    <option value="Energy Saving">
+                        Energy Saving
+                    </option>
+                </select>
+
+            </div>
+
+            <p id="tipsMessage" role="status"></p>
+
+            <div id="tipsContainer" class="reports-grid">
+                <p>Loading safety tips...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="dashboard-footer">
+        <p>© 2026 GridWatch GH</p>
+        <p>Building safer and more informed communities.</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/tips.js"></script>
+
+</body>
+</html>

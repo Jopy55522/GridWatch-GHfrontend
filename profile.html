@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | GridWatch GH</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-container">
+
+        <a href="dashboard.html" class="auth-logo">
+            ⚡ GridWatch GH
+        </a>
+
+        <h1>My Profile</h1>
+
+        <p class="auth-subtitle">
+            Manage your personal information and
+            power backup preferences.
+        </p>
+
+        <form id="profileForm">
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name"
+                    maxlength="100" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city"
+                    maxlength="100"
+                    placeholder="e.g. Accra" required>
+            </div>
+
+            <div class="form-group">
+                <label for="neighborhood">
+                    Neighbourhood
+                </label>
+                <input type="text" id="neighborhood"
+                    maxlength="100"
+                    placeholder="e.g. East Legon" required>
+            </div>
+
+            <div class="form-group">
+                <label for="backup_setup">
+                    Backup Power Setup
+                </label>
+
+                <select id="backup_setup">
+                    <option value="None">None</option>
+                    <option value="Generator">Generator</option>
+                    <option value="Solar">Solar</option>
+                    <option value="Inverter">Inverter</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <p id="message" class="form-message"
+                role="status"></p>
+
+            <button type="submit" class="auth-btn"
+                disabled>
+                Save Changes
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            <a href="dashboard.html">
+                Back to Dashboard
+            </a>
+        </p>
+
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+
+</body>
+</html>
