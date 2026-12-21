@@ -17,12 +17,14 @@ The frontend automatically uses the local API on localhost and the deployed Rend
 
 ## Login Details
 
-No demo account is included in the source code. Register a new account through the application.
+No permanent demo account is included in the source code or database.
 
-- **User email:** Register or enter an account email
-- **Password:** At least 8 characters
+- Register at the deployed frontend using a valid email and a password with at least 8 characters.
+- Use the same credentials on the login page.
+- Ordinary accounts are redirected to the community dashboard.
+- Accounts with the `admin` database role are redirected to the admin dashboard.
 
-Accounts whose `role` is `admin` are redirected to the admin dashboard. Admin users must be assigned the `admin` role in the database.
+When a demo account is created for assessment, document its credentials here before submission.
 
 ## Feature Checklist
 
@@ -81,14 +83,14 @@ Accounts whose `role` is `admin` are redirected to the admin dashboard. Admin us
 3. Under **Build and deployment**, select **Deploy from a branch**.
 4. Select the `main` branch and `/ (root)` folder.
 5. Save and wait for GitHub Pages to publish the site.
-6. Replace `API_URL` with the deployed backend URL and push the update.
+6. The frontend automatically uses the local API on localhost and the Render API on GitHub Pages.
 
 ## AI Accountability & Attribution Log
 
 | AI tool | Tasks performed | Human verification or modifications |
 |---|---|---|
-| GitHub Copilot / Copilot SDK | Generated README structure and documented project setup, features, deployment, and API usage. | The project owner should verify repository URLs, deployment links, credentials, feature status, and installation steps against the deployed application. |
+| GitHub Copilot / Copilot SDK | Generated and updated README structure, project documentation, API routing, CORS configuration, filtering, admin editing, and mock-test cleanup endpoints. | I reviewed and tested the live routes, database connection, authentication, profile updates, report submission, tip bookmarks, role restrictions, and cleanup behavior. |
 
 ### Personal Reflection
 
-I verified the relevant authentication, database, routing, and frontend API behavior before describing the project. Any demo account and deployment URL should only be added after they have been tested on the live application.
+I resolved a deployment issue caused by the frontend pointing directly to localhost instead of selecting the deployed Render API on GitHub Pages. I also investigated a live JWT login failure and corrected JWT secret consistency between token creation and authentication middleware. I verified the live application flow and removed disposable mock accounts and reports afterward.
