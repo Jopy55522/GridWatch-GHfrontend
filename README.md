@@ -58,10 +58,10 @@ Accounts whose `role` is `admin` are redirected to the admin dashboard. Admin us
    cd GridWatch-GHfrontend
    ```
 
-2. Confirm that `js/api.js` uses the local API:
+2. On localhost, `js/api.js` automatically uses the local API:
 
    ```javascript
-   const API_URL = "http://localhost:5000/api";
+   // Automatically selected by hostname
    ```
 
 3. Start a static server from the frontend directory:
