@@ -106,6 +106,9 @@ async function loadStats() {
 
     document.getElementById("totalConfirmations").textContent =
         stats.total_confirmations;
+
+    document.getElementById("activeOutageAreas").textContent =
+        stats.active_outage_areas;
 }
 
 
@@ -424,6 +427,18 @@ async function loadTips() {
             )
         );
 
+        const editButton = makeElement(
+            "button",
+            "confirm-btn",
+            "Edit Tip"
+        );
+
+        editButton.addEventListener("click", () => {
+            editTip(tip, editButton);
+        });
+
+        card.appendChild(editButton);
+
         const button = makeElement(
             "button",
             "danger-btn",
@@ -438,6 +453,46 @@ async function loadTips() {
 
         tipsContainer.appendChild(card);
     });
+}
+
+
+// Edit an existing safety tip
+async function editTip(tip, button) {
+
+    const title = window.prompt("Tip title", tip.title);
+    if (title === null) return;
+
+    const content = window.prompt("Safety advice", tip.content);
+    if (content === null) return;
+
+    if (!title.trim() || !content.trim()) {
+        showMessage("Title and content are required.", "error");
+        return;
+    }
+
+    button.disabled = true;
+
+    try {
+
+        const result = await apiRequest(
+            `/admin/tips/${tip.id}`,
+            "PUT",
+            {
+                title: title.trim(),
+                content: content.trim(),
+                category: tip.category,
+                is_official: tip.is_official
+            }
+        );
+
+        showMessage(result.message);
+        await Promise.all([loadTips(), loadStats()]);
+
+    } catch (error) {
+
+        showMessage(error.message, "error");
+        button.disabled = false;
+    }
 }
 
 

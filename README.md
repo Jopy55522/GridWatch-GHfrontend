@@ -10,10 +10,10 @@ The frontend is a responsive static web application built with HTML, CSS, and Ja
 
 | Service | Platform | URL |
 |---|---|---|
-| Frontend | GitHub Pages | **To be added** |
-| Backend API | Render | **To be added** |
+| Frontend | GitHub Pages | https://jopy55522.github.io/GridWatch-GHfrontend/ |
+| Backend API | Render | https://gridwatch-ghbackend.onrender.com |
 
-Before deployment, update `js/api.js` so `API_URL` points to the deployed Render API instead of `http://localhost:5000/api`.
+The frontend automatically uses the local API on localhost and the deployed Render API on GitHub Pages.
 
 ## Login Details
 
@@ -28,6 +28,7 @@ Accounts whose `role` is `admin` are redirected to the admin dashboard. Admin us
 
 - [x] Registration and login with JWT authentication
 - [x] Role-based user and admin navigation
+- [x] Recency filtering for the last 24 hours and 7 days
 - [x] Community outage and electricity-status reports
 - [x] Report confirmation by community users
 - [x] Dashboard with current community updates
@@ -37,6 +38,8 @@ Accounts whose `role` is `admin` are redirected to the admin dashboard. Admin us
 - [x] Admin statistics and user management
 - [x] Admin report verification and deletion
 - [x] Admin safety-tip creation and deletion
+- [x] Admin safety-tip editing
+- [x] Active outage-area metrics
 - [x] Responsive user interface
 
 ## Installation Instructions

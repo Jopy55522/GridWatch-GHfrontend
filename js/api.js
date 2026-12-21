@@ -1,5 +1,11 @@
 
-const API_URL = "http://localhost:5000/api";
+const isLocalHost =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1";
+
+const API_URL = isLocalHost
+    ? "http://localhost:5000/api"
+    : "https://gridwatch-ghbackend.onrender.com/api";
 
 async function apiRequest(endpoint, method = "GET", data = null) {
 

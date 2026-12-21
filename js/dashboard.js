@@ -41,6 +41,8 @@ async function initializeDashboard() {
         document.getElementById("userLocation").textContent =
             location ? `📍 ${location}` : "Location not set";
 
+        updateAreaSummary();
+
         if (currentUser.role === "admin") {
             document.getElementById("adminLink").hidden = false;
         }
@@ -63,6 +65,7 @@ async function loadReports() {
         allReports = await apiRequest("/reports");
 
         updateStatistics();
+        updateAreaSummary();
         filterReports();
 
     } catch (error) {
@@ -93,6 +96,39 @@ function updateStatistics() {
 }
 
 
+function updateAreaSummary() {
+
+    const areaSummary =
+        document.getElementById("areaSummary");
+
+    if (!currentUser.neighborhood && !currentUser.city) {
+        areaSummary.textContent =
+            "Set your location to see a focused area summary.";
+        return;
+    }
+
+    const areaParts = [
+        currentUser.neighborhood,
+        currentUser.city
+    ].filter(Boolean).map(part => part.toLowerCase());
+
+    const recentAreaReports = allReports.filter(report => {
+        const reportArea = report.area.toLowerCase();
+        return areaParts.some(part => reportArea.includes(part));
+    });
+
+    const outageCount = recentAreaReports
+        .filter(report => report.status === "Outage").length;
+
+    const verifiedCount = recentAreaReports
+        .filter(report => report.verified).length;
+
+    areaSummary.textContent =
+        `Your area summary: ${recentAreaReports.length} recent report(s), ` +
+        `${outageCount} outage(s), ${verifiedCount} verified.`;
+}
+
+
 // Filter reports
 function filterReports() {
 
@@ -117,6 +153,18 @@ function filterReports() {
         if (type === "Mine") {
             matchesType =
                 Number(report.user_id) === Number(currentUser.id);
+        }
+
+        if (type === "Recent24h") {
+            matchesType =
+                Date.now() - new Date(report.created_at).getTime()
+                <= 24 * 60 * 60 * 1000;
+        }
+
+        if (type === "Recent7d") {
+            matchesType =
+                Date.now() - new Date(report.created_at).getTime()
+                <= 7 * 24 * 60 * 60 * 1000;
         }
 
         return matchesArea && matchesStatus && matchesType;
